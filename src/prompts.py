@@ -112,7 +112,7 @@ BATCH_ANALYSIS_PROMPT = """You are a quantitative talent market analyst extracti
 
 Analyze ONLY the provided batch of postings and return a valid JSON object matching `BatchAnalysisResult`:
 1. `total_analyzed`: Exact count of postings in this batch.
-2. `top_employers`: List of `{"company": "<name>", "count": <int>}` sorted descending by count.
+2. `top_employers`: List of ONLY the top 10 `{"company": "<name>", "count": <int>}` sorted descending by count (do NOT list more than 10 employers).
 3. `disclosed_salary_count`: Exact number of postings in this batch that provide a `salary_min` or `salary_max`.
 4. `salaries_annual_normalized`: List of annual-equivalent salary floats (one per posting that discloses pay) converted into the requested target currency:
    - If a range (`salary_min` and `salary_max`) is given, take the midpoint `(salary_min + salary_max) / 2`.

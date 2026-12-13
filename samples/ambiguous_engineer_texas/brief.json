@@ -1,0 +1,54 @@
+{
+  "summary": "Austin’s senior backend software engineering market shows strong activity with 80 recent postings, all of which disclose salary. Compensation clusters around a median of $127k, with the middle 50% ranging from roughly $103k to $167k. Core technical expectations center on Python and Java, supplemented by TypeScript and cloud platforms.",
+  "insights": [
+    {
+      "finding": "There are 80 senior backend software engineer postings in Austin, indicating robust hiring demand.",
+      "confidence": "High",
+      "supporting_postings_count": 80
+    },
+    {
+      "finding": "Python appears in 7 postings and Java in 6, making them the most frequently required programming languages.",
+      "confidence": "Low",
+      "supporting_postings_count": 7
+    },
+    {
+      "finding": "Only 4 postings list TypeScript, and cloud platform experience (Azure, AWS, GCP) appears in 2–1 postings each, suggesting limited but targeted cloud skill demand.",
+      "confidence": "Low",
+      "supporting_postings_count": 4
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Senior Backend Software Engineer",
+    "salary_band": "$103,251 – $166,843 USD annual",
+    "top_skills_for_jd": [
+      "Python",
+      "Java",
+      "TypeScript",
+      "Azure",
+      "React",
+      "SQL"
+    ]
+  },
+  "hiring_outlook": "Competitive",
+  "hiring_outlook_reason": "80 senior backend openings signal solid demand, yet the most common technical skills each appear in fewer than 10 postings, creating competition for candidates with those proficiencies.",
+  "run_notes": {
+    "questions_asked": [
+      "Which specific engineering discipline are you hiring for (e.g., software, civil, mechanical)?",
+      "Which city or metropolitan area in Texas should the role be based in?",
+      "What seniority level are you targeting for this engineer position?"
+    ],
+    "answers_given": [
+      "Senior Backend Software Engineer in Austin, Texas, hybrid or remote, USD"
+    ],
+    "total_postings_analyzed": 80,
+    "search_retries_used": 1,
+    "assumptions_and_caveats": [
+      "All 80 postings disclosed salary, so the salary band is based on complete data.",
+      "Skill frequency counts are low (max 7), so confidence is limited; insights are marked Low confidence.",
+      "Postings are limited to a narrow date window (Oct‑Dec 2026), which may not reflect longer‑term trends.",
+      "Hybrid or remote work modes were not differentiated in the data.",
+      "Batch 1: Primary model 'openai/gpt-oss-120b' failed (BadRequestError: Error code: 400 - {'error': {'message': \"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",...); recovered using fallback model 'openai/gpt-oss-20b'.",
+      "Batch 2 LLM analysis failed (BadRequestError: Error code: 400 - {'error': {'message': \"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",...); used deterministic fallback."
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "summary": "Bangalore shows a solid demand for Data Analyst roles with 50 recent postings, but only 10% disclose salary details. The disclosed pay ranges from ₹850,000 to ₹1,775,000 annually, and employers consistently seek expertise in Power BI, SAP, and Databricks.",
+  "insights": [
+    {
+      "finding": "The market exhibits strong demand, evidenced by 50 distinct Data Analyst postings in the past month.",
+      "confidence": "High",
+      "supporting_postings_count": 50
+    },
+    {
+      "finding": "Salary transparency is limited; only 5 postings (10%) reveal compensation, making pay benchmarking difficult.",
+      "confidence": "Low",
+      "supporting_postings_count": 5
+    },
+    {
+      "finding": "Technical skill signals are sparse—only three unique skills (Power BI, SAP, Databricks) appear, each in a single posting.",
+      "confidence": "Low",
+      "supporting_postings_count": 3
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": "₹850,000 – ₹1,775,000 per annum",
+    "top_skills_for_jd": [
+      "Power BI",
+      "SAP",
+      "Databricks"
+    ]
+  },
+  "hiring_outlook": "Favourable",
+  "hiring_outlook_reason": "High posting volume (50) suggests ample candidate supply, though limited salary disclosure and narrow skill signals warrant careful compensation framing.",
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": [],
+    "total_postings_analyzed": 50,
+    "search_retries_used": 0,
+    "assumptions_and_caveats": [
+      "Salary analysis is based on only 5 disclosed postings (10% of total), so the band may not reflect the full market.",
+      "Skill frequency is derived from a small sample; additional skills may be in demand but not captured in the current data set.",
+      "All postings are recent (Nov‑Dec 2026), representing current hiring trends."
+    ]
+  }
+}

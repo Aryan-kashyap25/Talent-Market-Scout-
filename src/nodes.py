@@ -158,6 +158,14 @@ def _clean_optional_str(value: Optional[str]) -> Optional[str]:
     return cleaned or None
 
 
+def _short_error(exc: Exception, max_len: int = 140) -> str:
+    """Format an exception cleanly on one line without multi-line parser dumps."""
+    first_line = str(exc).splitlines()[0].strip() if str(exc) else type(exc).__name__
+    if len(first_line) > max_len:
+        first_line = first_line[: max_len - 3].rstrip() + "..."
+    return f"{type(exc).__name__}: {first_line}"
+
+
 def _example_value_for_annotation(annotation: Any) -> Any:
     """Build a concise placeholder value for a Pydantic field type annotation."""
     from typing import Union, get_args, get_origin
@@ -244,7 +252,7 @@ def _invoke_single_model(
             if isinstance(fallback_result, schema_cls):
                 return fallback_result, (
                     f"Structured output for {schema_cls.__name__} recovered via json_mode "
-                    f"after primary attempt error: {primary_exc}"
+                    f"after primary attempt error ({type(primary_exc).__name__})."
                 )
             if isinstance(fallback_result, dict):
                 return schema_cls.model_validate(fallback_result), (
@@ -304,7 +312,7 @@ def _invoke_structured(
                 prefer_json_mode=prefer_json_mode,
             )
             return result, (
-                f"Primary model '{primary_model}' failed ({last_exc}); "
+                f"Primary model '{primary_model}' failed ({_short_error(last_exc)}); "
                 f"recovered using fallback model '{fallback_model}'."
             )
         except Exception as fallback_exc:
@@ -398,7 +406,7 @@ def intake_node(state: AgentState) -> dict[str, Any]:
             error_log.append(warning)
     except Exception as exc:
         error_log.append(
-            f"Intake structured extraction failed ({exc}); falling back to clarifying pause."
+            f"Intake structured extraction failed ({_short_error(exc)}); falling back to clarifying pause."
         )
         return {
             "role": _clean_optional_str(state.get("role")),
@@ -509,7 +517,7 @@ def clarify_node(state: AgentState) -> dict[str, Any]:
         assumptions = [a.strip() for a in refined.assumptions if a and a.strip()]
     except Exception as exc:
         error_log.append(
-            f"Clarification refinement failed ({exc}); applying default fallbacks."
+            f"Clarification refinement failed ({_short_error(exc)}); applying default fallbacks."
         )
         final_role = _clean_optional_str(state.get("role"))
         final_location = _clean_optional_str(state.get("location"))
@@ -774,7 +782,7 @@ def _invoke_tool_bound_search(
     if not tool_outputs:
         if last_exc is not None:
             error_log.append(
-                f"LLM tool-calling failed ({last_exc}); used direct Adzuna tool fallback."
+                f"LLM tool-calling failed ({_short_error(last_exc)}); used direct Adzuna tool fallback."
             )
         for variant in plan.title_variants[:2]:
             tool_outputs.append(
@@ -840,7 +848,7 @@ def search_node(state: AgentState) -> dict[str, Any]:
             error_log.append(warning)
     except Exception as exc:
         error_log.append(
-            f"SearchPlan generation failed ({exc}); using deterministic search plan fallback."
+            f"SearchPlan generation failed ({_short_error(exc)}); using deterministic search plan fallback."
         )
         plan = _build_default_search_plan(
             role=role,
@@ -1125,7 +1133,7 @@ def analyse_node(state: AgentState) -> dict[str, Any]:
             batch_result.total_analyzed = len(batch)
         except Exception as exc:
             error_log.append(
-                f"Batch {batch_idx} LLM analysis failed ({exc}); used deterministic fallback."
+                f"Batch {batch_idx} LLM analysis failed ({_short_error(exc)}); used deterministic fallback."
             )
             batch_result = _deterministic_batch_fallback(batch)
 
@@ -1365,7 +1373,7 @@ def brief_node(state: AgentState) -> dict[str, Any]:
             error_log.append(warning)
     except Exception as exc:
         error_log.append(
-            f"MarketBrief LLM synthesis failed ({exc}); built deterministic fallback brief."
+            f"MarketBrief LLM synthesis failed ({_short_error(exc)}); built deterministic fallback brief."
         )
         brief = _build_fallback_brief(state, stats, error_log)
 
