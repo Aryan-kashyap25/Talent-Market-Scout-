@@ -76,10 +76,38 @@ Or run without arguments for an interactive prompt supporting the clarifying pau
 python -m src.graph
 ```
 
+### FastAPI REST Backend
+
+Start the REST API server:
+
+```bash
+uvicorn api:app --reload
+```
+
+Interactive Swagger UI is available at `http://localhost:8000/docs`.
+
+Example HITL workflow via `curl`:
+
+```bash
+# 1. Start a new scout run (pauses when ambiguous)
+curl -X POST http://localhost:8000/scout/start \
+  -H "Content-Type: application/json" \
+  -d '{"request": "Engineer, Texas"}'
+
+# 2. Resume the paused thread using the returned thread_id
+curl -X POST http://localhost:8000/scout/resume \
+  -H "Content-Type: application/json" \
+  -d '{"thread_id": "<THREAD_ID>", "answer": "Senior Backend Software Engineer in Austin, Texas, hybrid, USD"}'
+
+# 3. Inspect thread status or completed brief anytime
+curl http://localhost:8000/scout/<THREAD_ID>
+```
+
 ## Project Structure
 
 ```text
 .
+├── api.py                     # FastAPI REST backend (/scout/start, /scout/resume, /scout/{thread_id})
 ├── app.py                     # Minimal Streamlit UI with HITL pause/resume & downloads
 ├── requirements.txt           # Project dependencies
 ├── .env.example               # Template for required environment variables
