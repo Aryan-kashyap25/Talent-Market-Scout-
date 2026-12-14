@@ -40,7 +40,7 @@ CUSTOM_CSS = """
 .block-container {
     padding-top: 1.5rem;
     padding-bottom: 2.5rem;
-    max-width: 1280px;
+    max-width: 1180px;
 }
 
 /* Sleek Hero Banner */
